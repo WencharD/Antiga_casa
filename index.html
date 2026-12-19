@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-mode="estavel">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0d0b09">
+  <meta name="description" content="Comunidade A Antiga Casa no Discord: jogos, teorias, memes, respeito mútuo e estética inspirada em Control.">
+  <meta property="og:title" content="A Antiga Casa — Servidor Discord">
+  <meta property="og:description" content="Comunidade A Antiga Casa no Discord: jogos, teorias, memes, respeito mútuo e estética inspirada em Control.">
+  <meta property="og:type" content="website">
+  <title>A Antiga Casa — Servidor Discord</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%230d0b09'/%3E%3Cpolygon points='32,54 10,16 54,16' fill='%231b1712' stroke='%23e03c28' stroke-width='4'/%3E%3Cpolygon points='32,42 21,22 43,22' fill='%23e03c28'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/core.css">
+  <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+  <a href="#conteudo" class="skip-link">Pular para o conteúdo principal</a>
+
+  <!-- Camadas atmosféricas -->
+  <canvas id="architectural-canvas" aria-hidden="true"></canvas>
+  <div class="fx-grid" aria-hidden="true"></div>
+  <div class="fx-noise" aria-hidden="true"></div>
+  <div class="fx-vignette" aria-hidden="true"></div>
+  <div class="fx-scanlines" aria-hidden="true"></div>
+  <div class="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Preloader ultrarrápido (1x por sessão) -->
+  <div class="preloader" aria-hidden="true">
+    <svg class="preloader-tri" viewBox="0 0 64 64" fill="none">
+      <polygon points="32,56 6,12 58,12" stroke="#e03c28" stroke-width="2.6" fill="rgba(224,60,40,0.08)"/>
+      <polygon points="32,42 19,20 45,20" fill="#e03c28"/>
+    </svg>
+    <div class="preloader-bar"></div>
+    <span class="preloader-label">SINCRONIZANDO SETOR // A ANTIGA CASA</span>
+  </div>
+
+  <!-- Cortina de transição entre páginas -->
+  <div class="transition-curtain" aria-hidden="true">
+    <div class="curtain-inner">
+      <svg class="curtain-pyramid" viewBox="0 0 64 64" fill="none">
+        <polygon points="32,56 8,14 56,14" stroke="#ff6242" stroke-width="2.5" fill="rgba(255,98,66,0.12)"/>
+      </svg>
+      <span>TRANSIÇÃO ESPACIAL...</span>
+    </div>
+  </div>
+
+  <!-- Telemetria lateral -->
+  <aside class="side-rail" aria-hidden="true">
+    <span class="side-rail-line"></span>
+    <span class="side-rail-text">PROF // 0% // AC-SYS</span>
+    <span class="side-rail-line"></span>
+  </aside>
+
+  <div class="page-shell">
+    <header class="site-nav">
+      <a class="brand-mark" href="index.html" aria-label="A Antiga Casa — Página inicial">
+        <svg viewBox="0 0 40 40" fill="none" aria-hidden="true">
+  <polygon points="20,35 4,8 36,8" fill="#1b1712" stroke="#e03c28" stroke-width="2.4"/>
+  <polygon points="20,27 12,13 28,13" fill="#e03c28" opacity="0.88"/>
+  <line x1="20" y1="3" x2="20" y2="10" stroke="#e29a59" stroke-width="1.6"/>
+</svg>
+        <span>
+          A ANTIGA CASA
+          <span class="brand-sub">SERVIDOR DISCORD // AC-2026</span>
+        </span>
+      </a>
+
+      <nav aria-label="Navegação principal">
+        <ul class="nav-links">
+          <li><a href="index.html" aria-current="page"><span class="nav-idx">01</span> Home</a></li>
+          <li><a href="sobre.html"><span class="nav-idx">02</span> Sobre</a></li>
+          <li><a href="contato.html"><span class="nav-idx">03</span> Contato</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-controls">
+        <span class="nav-clock" data-clock aria-label="Horário local">--:--:--</span>
+        <button type="button" class="hud-pill hide-mobile" data-terminal-open title="Abrir terminal interno (Ctrl+K)">
+          <span>&gt;_</span><span class="hide-xs">Terminal</span>
+        </button>
+        <button type="button" class="hud-pill hide-mobile" data-shift-toggle aria-pressed="false" title="Alternar realidade estável / anomalia">
+          <span class="shift-label">Modo: Estável</span>
+        </button>
+        <button type="button" class="hud-pill" data-audio-toggle aria-pressed="false" title="Ativar/desativar áudio ambiente sintetizado">
+          <span class="eq-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="audio-label hide-xs">Som: OFF</span>
+        </button>
+        <button type="button" class="nav-burger" aria-expanded="false" aria-label="Abrir menu de navegação">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="mobile-drawer" aria-label="Menu móvel">
+      <ul>
+        <li><a href="index.html" aria-current="page"><span>Home</span><span>01</span></a></li>
+        <li><a href="sobre.html"><span>Sobre</span><span>02</span></a></li>
+        <li><a href="contato.html"><span>Contato</span><span>03</span></a></li>
+      </ul>
+      <div class="mobile-drawer-tools">
+        <button type="button" class="hud-pill" data-terminal-open>&gt;_ Terminal</button>
+        <button type="button" class="hud-pill" data-shift-toggle aria-pressed="false"><span class="shift-label">Modo: Estável</span></button>
+      </div>
+    </div>
+
+    <main id="conteudo">
+      <section class="hero">
+        <figure class="banner-stage" aria-label="Banner panorâmico A Antiga Casa">
+          <img class="banner-img" src="img/AntigaCasa.webp" alt="A Antiga Casa — arquitetura brutalista flutuante com pirâmide invertida e névoa carmesim" data-parallax>
+          <div class="banner-overlay" aria-hidden="true"></div>
+          <div class="banner-scan" aria-hidden="true"></div>
+          <span class="hud-corner hud-tl" aria-hidden="true"></span>
+          <span class="hud-corner hud-tr" aria-hidden="true"></span>
+          <span class="hud-corner hud-bl" aria-hidden="true"></span>
+          <span class="hud-corner hud-br" aria-hidden="true"></span>
+          <figcaption class="banner-meta">
+            <span data-sector-readout>SETOR 01 // CONVERGÊNCIA</span>
+            <span>REF // CTRL-ALW // 2246×416</span>
+          </figcaption>
+        </figure>
+
+        <div class="container hero-grid">
+          <div>
+            <div class="hero-badges">
+              <span class="tag tag-signal tag-live">Portal Discord Ativo</span>
+              <span class="tag">Respeito Mútuo</span>
+              <span class="tag">Inspirado em Control</span>
+            </div>
+            <h1 class="hero-title">
+              <span class="glitch" data-text="A ANTIGA">A ANTIGA</span>
+              <span class="line-outline">CASA</span>
+              <span class="line-accent">DISCORD</span>
+            </h1>
+            <p class="hero-lead">
+              Neste servidor, a gente se reúne para jogar junto, trocar ideias, rir, reclamar das coisas (e das pessoas), mas principalmente para compartilhar pensamentos e criar juntos. <strong>Todos são bem-vindos, desde que convivam com respeito mútuo.</strong>
+            </p>
+            <div class="hero-actions">
+              <a class="btn btn-discord" href="https://discord.gg/vjNt4C3yyH" target="_blank" rel="noopener noreferrer">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.3 4.4A19.8 19.8 0 0 0 15.4 3l-.2.5c-.2.4-.4.9-.5 1.3a18.3 18.3 0 0 0-5.4 0A12.6 12.6 0 0 0 8.6 3a19.8 19.8 0 0 0-4.9 1.5C.6 9.1-.3 13.7.1 18.2a20 20 0 0 0 6 3 14.5 14.5 0 0 0 1.3-2.1l-2-1 .5-.4a14.1 14.1 0 0 0 12.2 0l.5.4-2 1c.4.8.8 1.5 1.3 2.1a19.9 19.9 0 0 0 6-3c.5-5.2-.8-9.7-3.6-13.8ZM8.1 15.4c-1.2 0-2.1-1.1-2.1-2.4s.9-2.4 2.1-2.4 2.1 1.1 2.1 2.4-.9 2.4-2.1 2.4Zm7.8 0c-1.2 0-2.1-1.1-2.1-2.4s.9-2.4 2.1-2.4 2.1 1.1 2.1 2.4-.9 2.4-2.1 2.4Z"/></svg>
+                Entrar no Servidor
+              </a>
+              <a class="btn btn-primary" href="#modulos">Explorar Setores ↓</a>
+              <button type="button" class="btn btn-ghost" data-terminal-open>&gt;_ Terminal</button>
+            </div>
+            <p class="hero-whisper"><em>“Se você também sente que há algo errado com a realidade... talvez você pertença aqui.”</em></p>
+          </div>
+
+          <aside class="hero-monolith tilt-card reveal" style="--d:0.12s;">
+            <div class="monolith-visual" data-shift-toggle role="button" tabindex="0" aria-label="Clique para alternar anomalia de realidade">
+              <svg class="monolith-svg" viewBox="0 0 200 140" fill="none" aria-hidden="true">
+                <g class="orbit">
+                  <ellipse cx="100" cy="68" rx="68" ry="20" stroke="rgba(226,154,89,0.45)" stroke-dasharray="5 5"/>
+                </g>
+                <g class="orbit-rev">
+                  <circle cx="100" cy="68" r="52" stroke="rgba(224,60,40,0.3)" stroke-dasharray="2 7"/>
+                </g>
+                <polygon points="100,122 50,24 150,24" fill="rgba(18,12,10,0.9)" stroke="#e03c28" stroke-width="2.2"/>
+                <polygon points="100,104 68,36 132,36" fill="rgba(224,60,40,0.22)" stroke="rgba(255,130,96,0.55)" stroke-width="1"/>
+                <circle cx="100" cy="58" r="4" fill="#efe7db"/>
+              </svg>
+              <span class="monolith-tip">Clique para acionar o SHIFT</span>
+            </div>
+            <div class="telemetry-grid">
+              <div class="telemetry-cell">
+                <span class="telemetry-label">Estado Espacial</span>
+                <span class="telemetry-val" data-reality-state>ESTÁVEL</span>
+              </div>
+              <div class="telemetry-cell">
+                <span class="telemetry-label">Salas Mapeadas</span>
+                <span class="telemetry-val">07 SETORES</span>
+              </div>
+              <div class="telemetry-cell">
+                <span class="telemetry-label">Convivência</span>
+                <span class="telemetry-val">MENOS BUROCRACIA</span>
+              </div>
+              <div class="telemetry-cell">
+                <span class="telemetry-label">Atalho Secreto</span>
+                <span class="telemetry-val" style="color:var(--amber);">CTRL + K</span>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- Faixa cinética infinita -->
+      <div class="marquee" aria-hidden="true">
+        <div class="marquee-track">
+          <span class="marquee-item">Gritaria em Jogos <span class="marquee-sep">▲</span></span>
+          <span class="marquee-item">Teorias Pop <span class="marquee-sep">▲</span></span>
+          <span class="marquee-item">Ideias que a IA vai roubar <span class="marquee-sep">▲</span></span>
+          <span class="marquee-item">Memes Nichados <span class="marquee-sep">▲</span></span>
+          <span class="marquee-item">Ping da Madson <span class="marquee-sep">▲</span></span>
+          <span class="marquee-item">Prints Sem Origem <span class="marquee-sep">▲</span></span>
+          <span class="marquee-item">Galeria de Fanarts <span class="marquee-sep">▲</span></span>
+          <span class="marquee-item">Gritaria em Jogos <span class="marquee-sep">▲</span></span>
+          <span class="marquee-item">Teorias Pop <span class="marquee-sep">▲</span></span>
+          <span class="marquee-item">Ideias que a IA vai roubar <span class="marquee-sep">▲</span></span>
+          <span class="marquee-item">Memes Nichados <span class="marquee-sep">▲</span></span>
+          <span class="marquee-item">Ping da Madson <span class="marquee-sep">▲</span></span>
+          <span class="marquee-item">Prints Sem Origem <span class="marquee-sep">▲</span></span>
+          <span class="marquee-item">Galeria de Fanarts <span class="marquee-sep">▲</span></span>
+        </div>
+      </div>
+
+      <!-- Bento Grid Interativo: os 7 itens originais -->
+      <section class="section" id="modulos">
+        <div class="container">
+          <div class="section-head reveal">
+            <div>
+              <span class="eyebrow">Inventário do Edifício</span>
+              <h2 class="section-title" data-scramble="O QUE VOCÊ ENCONTRA POR AQUI">O QUE VOCÊ ENCONTRA POR AQUI</h2>
+            </div>
+            <p class="section-lead">Clique em qualquer cartão para abrir o relatório do setor. Cada módulo reage, filtra e se transforma sem recarregar a página.</p>
+          </div>
+
+          <div class="filter-bar reveal" role="group" aria-label="Filtrar setores por categoria">
+            <button type="button" class="filter-btn is-active" data-filter="todos" aria-pressed="true">Todos (07)</button>
+            <button type="button" class="filter-btn" data-filter="caos" aria-pressed="false">Caos &amp; Jogos</button>
+            <button type="button" class="filter-btn" data-filter="lore" aria-pressed="false">Lore &amp; Teorias</button>
+            <button type="button" class="filter-btn" data-filter="arquivo" aria-pressed="false">Arquivo &amp; Mídia</button>
+          </div>
+
+          <div class="bento-grid" id="bento-grid">
+            <!-- 1: Gritaria (span 6) -->
+            <button type="button" class="bento-card span-6 tilt-card reveal" data-cat="caos" data-module="gritaria">
+              <div>
+                <div class="bento-top">
+                  <div class="bento-icon" aria-hidden="true">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="6" width="20" height="12" rx="3"/><line x1="6" y1="12" x2="10" y2="12"/><line x1="8" y1="10" x2="8" y2="14"/><circle cx="15" cy="11" r="1"/><circle cx="18" cy="13" r="1"/></svg>
+                  </div>
+                  <span class="bento-code">AC-M01<br>ÁUDIO // VOZ</span>
+                </div>
+                <h3>Gritaria sem sentido em jogos de todos os tipos</h3>
+                <p>Calls animadas, jogatinas improváveis e decisões estratégicas duvidosas onde rir vale mais do que a vitória.</p>
+              </div>
+              <div>
+                <div class="bento-viz" aria-hidden="true">
+                  <div class="voice-wave">
+                    <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+                  </div>
+                </div>
+                <div class="bento-foot"><span>Inspecionar dossiê</span><span>→</span></div>
+              </div>
+            </button>
+
+            <!-- 2: Teorias (span 6) -->
+            <button type="button" class="bento-card span-6 tilt-card reveal" style="--d:0.06s;" data-cat="lore" data-module="teorias">
+              <div>
+                <div class="bento-top">
+                  <div class="bento-icon" aria-hidden="true">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16" y2="16"/><circle cx="11" cy="11" r="2"/></svg>
+                  </div>
+                  <span class="bento-code">AC-M02<br>SINAL // POP</span>
+                </div>
+                <h3>Teorias da conspiração sobre celebridades e estrelas do pop</h3>
+                <p>Investigações totalmente sérias (às vezes nem tanto) conectando pistas que ninguém mais teve coragem de ligar.</p>
+              </div>
+              <div>
+                <div class="bento-viz" aria-hidden="true"><canvas id="radar-canvas"></canvas></div>
+                <div class="bento-foot"><span>Abrir investigação</span><span>→</span></div>
+              </div>
+            </button>
+
+            <!-- 3: Madson Ping & Madonna (span 8) -->
+            <button type="button" class="bento-card span-8 tilt-card reveal" style="--d:0.08s;" data-cat="caos" data-module="madson">
+              <div>
+                <div class="bento-top">
+                  <div class="bento-icon" aria-hidden="true">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 12h4l3-7 4 14 3-7h6"/></svg>
+                  </div>
+                  <span class="bento-code" id="ping-readout" style="color:var(--signal-bright);">PING: --ms</span>
+                </div>
+                <h3>Reclamações da Madson sobre o ping e ofensas gratuitas da Madonna</h3>
+                <p>O monitor de latência mais instável da história — enquanto o sinal sobe e desce, o folclore do servidor se renova em tempo real.</p>
+              </div>
+              <div>
+                <div class="bento-viz" aria-hidden="true"><canvas id="ping-canvas"></canvas></div>
+                <div class="bento-foot"><span>Ver anomalia de rede</span><span>→</span></div>
+              </div>
+            </button>
+
+            <!-- 4: Ideias IA (span 4) -->
+            <button type="button" class="bento-card tilt-card reveal" style="--d:0.1s;" data-cat="lore" data-module="ia">
+              <div>
+                <div class="bento-top">
+                  <div class="bento-icon" aria-hidden="true">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg>
+                  </div>
+                  <span class="bento-code">AC-M03<br>VAZAMENTO</span>
+                </div>
+                <h3>Ideias aleatórias que a IA vai roubar</h3>
+                <p>Você joga uma ideia solta às 3h da manhã e semanas depois vê algo suspeitamente parecido em algum lugar.</p>
+              </div>
+              <div class="bento-foot"><span>Ler registro</span><span>→</span></div>
+            </button>
+
+            <!-- 5: Memes (span 4) -->
+            <button type="button" class="bento-card tilt-card reveal" data-cat="caos" data-module="memes">
+              <div>
+                <div class="bento-top">
+                  <div class="bento-icon" aria-hidden="true">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M8 15s1.5 2 4 2 4-2 4-2"/><circle cx="9" cy="10" r="1"/><circle cx="15" cy="10" r="1"/></svg>
+                  </div>
+                  <span class="bento-code">AC-M04<br>NICHADO</span>
+                </div>
+                <h3>Memes sem nexo, completamente nichados</h3>
+                <p>Referências impossíveis de traduzir para quem acabou de chegar — mas que fazem todo sentido por aqui.</p>
+              </div>
+              <div class="bento-foot"><span>Desclassificar</span><span>→</span></div>
+            </button>
+
+            <!-- 6: Prints (span 4) -->
+            <button type="button" class="bento-card tilt-card reveal" style="--d:0.06s;" data-cat="arquivo" data-module="prints">
+              <div>
+                <div class="bento-top">
+                  <div class="bento-icon" aria-hidden="true">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7V4h3M17 4h3v3M20 17v3h-3M7 20H4v-3"/><rect x="8" y="8" width="8" height="8" rx="1"/></svg>
+                  </div>
+                  <span class="bento-code">AC-M06<br>SEM ORIGEM</span>
+                </div>
+                <h3>Prints cuja origem ninguém consegue explicar</h3>
+                <p>Evidências visuais órfãs de contexto que aparecem sem autor declarado e viram lenda instantânea.</p>
+              </div>
+              <div class="bento-foot"><span>Abrir evidência</span><span>→</span></div>
+            </button>
+
+            <!-- 7: Galeria (span 4) -->
+            <button type="button" class="bento-card tilt-card reveal" style="--d:0.1s;" data-cat="arquivo" data-module="galeria">
+              <div>
+                <div class="bento-top">
+                  <div class="bento-icon" aria-hidden="true">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="M21 15l-5-5-8 8"/></svg>
+                  </div>
+                  <span class="bento-code">AC-M07<br>MÍDIA</span>
+                </div>
+                <h3>Galeria de fanarts, prints e vídeos favoritos</h3>
+                <p>O mural onde ficam salvos os momentos memoráveis, artes da comunidade e clipes que definem cada época.</p>
+              </div>
+              <div>
+                <div class="bento-viz" aria-hidden="true">
+                  <div class="mini-stack">
+                    <span class="mini-shot" style="--r:-8deg;">ART</span>
+                    <span class="mini-shot" style="--r:5deg;">PNG</span>
+                    <span class="mini-shot" style="--r:-4deg;">MP4</span>
+                    <span class="mini-shot" style="--r:7deg;">REC</span>
+                  </div>
+                </div>
+                <div class="bento-foot"><span>Ver arquivo</span><span>→</span></div>
+              </div>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Simulador Interativo: O Prédio em Transformação -->
+      <section class="section" id="planta">
+        <div class="container">
+          <div class="section-head reveal">
+            <div>
+              <span class="eyebrow">Simulação Arquitetônica</span>
+              <h2 class="section-title" data-scramble="O PRÉDIO EM TRANSFORMAÇÃO">O PRÉDIO EM TRANSFORMAÇÃO</h2>
+            </div>
+            <p class="section-lead">Assim como em <em>Control</em>, nossas salas mudam de lugar, se adaptam e se reconectam conforme o movimento dos membros.</p>
+          </div>
+
+          <div class="blueprint-shell reveal">
+            <div class="blueprint-viewport">
+              <svg id="blueprint-svg" class="blueprint-svg" viewBox="0 0 660 310" role="img" aria-label="Planta baixa interativa da Antiga Casa">
+                <g id="bp-links"></g>
+                <g id="bp-rooms"></g>
+              </svg>
+            </div>
+            <div class="blueprint-panel">
+              <div class="bp-readout">
+                <span class="tag tag-signal" id="bp-code-out">SL-01 // CONFIGURAÇÃO #1</span>
+                <h3 id="bp-title-out">CALL PRINCIPAL</h3>
+                <p id="bp-desc-out">Ponto central da gritaria em jogos, risadas e madrugadas sem rumo.</p>
+                <div class="bp-meter">
+                  <div class="bp-meter-label"><span>Nível de Caos</span><span id="bp-chaos-val">94%</span></div>
+                  <div class="bp-meter-track"><div class="bp-meter-fill" id="bp-chaos-bar" style="width:94%;"></div></div>
+                </div>
+                <div class="bp-meter">
+                  <div class="bp-meter-label"><span>Estabilidade</span><span id="bp-stab-val">41%</span></div>
+                  <div class="bp-meter-track"><div class="bp-meter-fill" id="bp-stab-bar" style="width:41%;"></div></div>
+                </div>
+              </div>
+              <button type="button" class="btn btn-primary" id="bp-shift-btn" style="width:100%;">
+                ↻ Reconfigurar Setor
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Manifesto Desclassificado -->
+      <section class="section">
+        <div class="container">
+          <article class="dossier-memo reveal">
+            <span class="memo-stamp" aria-hidden="true">DESCLASSIFICADO</span>
+            <span class="eyebrow">Memorando Interno // Princípio Fundador</span>
+            <h2 class="section-title" style="font-size:clamp(1.6rem,3.4vw,2.5rem);margin-bottom:16px;">POR QUE “A ANTIGA CASA”?</h2>
+            <div class="memo-body">
+              <p>Nos inspiramos no princípio do prédio <strong>A Antiga Casa</strong> do jogo <strong>Control</strong> — um lugar em constante transformação, onde salas surgem ou desaparecem conforme os acontecimentos. Assim também funciona o servidor: ele muda, cresce e se adapta de acordo com a presença e influência de seus membros.</p>
+              <p>Nossos registros confirmam que o espaço existe para quem procura <span class="redacted">menos burocracia e mais risada</span>, longe de <span class="redacted">bullying e toxicidade gratuita</span>, mantido vivo pelos membros que chegaram desde o <span class="redacted">Dia da Grande Revolta</span>.</p>
+            </div>
+            <div class="reality-dial">
+              <label for="reality-slider" class="eyebrow" style="margin:0;">Índice de Anomalia</label>
+              <input type="range" id="reality-slider" min="0" max="100" value="18">
+              <span class="reality-status" id="reality-msg">REALIDADE 100%: Tudo calmo... suspeito demais.</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- CTA Monólito Final -->
+      <section class="section" style="padding-top:20px;">
+        <div class="container">
+          <div class="holo-border reveal">
+            <div class="holo-border-inner cta-monolith">
+              <span class="eyebrow" style="justify-content:center;">Convite Aberto</span>
+              <h2>DESCUBRA O QUE ESTÁ ALÉM DA SUPERFÍCIE</h2>
+              <p>Se você também sente que há algo errado com a realidade… talvez você pertença aqui. Entre no Discord ou conheça a história completa do servidor.</p>
+              <div class="cta-actions">
+                <a class="btn btn-discord" href="https://discord.gg/vjNt4C3yyH" target="_blank" rel="noopener noreferrer">Entrar no Discord ↗</a>
+                <a class="btn btn-ghost" href="sobre.html">Ler Arquivo Histórico</a>
+                <a class="btn btn-ghost" href="contato.html">Gerar Credencial</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Modal de Inspeção dos Setores -->
+      <div class="modal-backdrop" id="module-modal" role="dialog" aria-modal="true" aria-labelledby="mod-title">
+        <div class="modal-box">
+          <button type="button" class="modal-close" data-modal-close aria-label="Fechar janela">×</button>
+          <span class="eyebrow" id="mod-code">AC-M00</span>
+          <h3 id="mod-title" style="margin:0 0 10px;font-family:var(--font-display);font-size:1.55rem;"></h3>
+          <span class="tag tag-signal" id="mod-status" style="margin-bottom:16px;">ATIVO</span>
+          <p id="mod-desc" style="color:var(--chalk);margin:0 0 18px;"></p>
+          <div id="mod-tags" style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px;"></div>
+          <a class="btn btn-discord" href="https://discord.gg/vjNt4C3yyH" target="_blank" rel="noopener noreferrer">Ver isso ao vivo no Discord ↗</a>
+        </div>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div>
+            <a class="brand-mark" href="index.html" style="margin-bottom:12px;">
+              <svg viewBox="0 0 40 40" fill="none" aria-hidden="true">
+  <polygon points="20,35 4,8 36,8" fill="#1b1712" stroke="#e03c28" stroke-width="2.4"/>
+  <polygon points="20,27 12,13 28,13" fill="#e03c28" opacity="0.88"/>
+  <line x1="20" y1="3" x2="20" y2="10" stroke="#e29a59" stroke-width="1.6"/>
+</svg>
+              <span>A ANTIGA CASA<span class="brand-sub">ESPAÇO EM TRANSFORMAÇÃO</span></span>
+            </a>
+            <p style="margin:0;color:var(--muted);font-size:0.88rem;max-width:40ch;">
+              Um espaço no Discord com menos regras burocráticas, menos bullying e mais respeito mútuo — inspirado no prédio vivo de <em>Control</em>.
+            </p>
+          </div>
+          <div>
+            <h3 class="footer-title">Setores</h3>
+            <ul class="footer-list">
+              <li><a href="index.html">→ Home / Setor Principal</a></li>
+              <li><a href="sobre.html">→ Sobre / Arquivo Histórico</a></li>
+              <li><a href="contato.html">→ Contato / Portal Discord</a></li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="footer-title">Ferramentas</h3>
+            <ul class="footer-list">
+              <li><button type="button" data-terminal-open>→ Abrir Terminal (Ctrl+K)</button></li>
+              <li><button type="button" data-shift-toggle>→ Alternar Modo SHIFT</button></li>
+              <li><a href="https://discord.gg/vjNt4C3yyH" target="_blank" rel="noopener noreferrer">→ Entrar no Discord ↗</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>&copy; Copyright 2025–2026 — todos os direitos reservados a <strong>Breno Matheus</strong>.</span>
+          <span>DICA: PRESSIONE <strong style="color:var(--amber);">CTRL + K</strong> PARA O TERMINAL</span>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script src="js/engine.js" defer></script>
+  <script src="js/pages.js" defer></script>
+</body>
+</html>

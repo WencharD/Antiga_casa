@@ -1,0 +1,293 @@
+/* ==========================================================================
+   CONTATO (contato.html) — Portal Discord, Credencial Holográfica & FAQ
+   ========================================================================== */
+
+.portal-hero {
+  padding-top: clamp(26px, 4vw, 46px);
+  padding-bottom: clamp(44px, 6vw, 72px);
+}
+.portal-banner-bg {
+  position: relative;
+  width: min(1240px, calc(100% - clamp(28px, 6vw, 72px)));
+  margin: 0 auto 30px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  overflow: hidden;
+  aspect-ratio: 2246 / 416;
+  min-height: 135px;
+}
+.portal-banner-bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: contrast(1.16) brightness(0.86);
+}
+.portal-banner-bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(13, 11, 9, 0.72), rgba(88, 101, 242, 0.16), rgba(13, 11, 9, 0.72));
+}
+
+.portal-card-inner {
+  padding: clamp(28px, 5vw, 52px);
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: clamp(24px, 4vw, 48px);
+  align-items: center;
+}
+.portal-title {
+  margin: 0 0 14px;
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4.6vw, 3.4rem);
+  line-height: 1.02;
+  text-transform: uppercase;
+}
+.portal-copy {
+  margin: 0 0 24px;
+  color: var(--chalk);
+  max-width: 50ch;
+}
+.invite-box {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: rgba(10, 8, 7, 0.86);
+  margin-bottom: 20px;
+  max-width: 460px;
+}
+.invite-url {
+  flex: 1;
+  min-width: 180px;
+  font-family: var(--font-mono);
+  font-size: 0.84rem;
+  color: var(--amber);
+  word-break: break-all;
+}
+.portal-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* Astrolábio SVG rotativo */
+.astrolabe-wrap {
+  display: grid;
+  place-items: center;
+  position: relative;
+  min-height: 250px;
+}
+.astrolabe-svg {
+  width: min(290px, 100%);
+  height: auto;
+  filter: drop-shadow(0 0 28px rgba(88, 101, 242, 0.34));
+}
+.astro-ring-1 { transform-origin: center; animation: spin-cw 22s linear infinite; }
+.astro-ring-2 { transform-origin: center; animation: spin-ccw 14s linear infinite; }
+.astro-ring-3 { transform-origin: center; animation: spin-cw 9s linear infinite; }
+.astro-core { animation: core-pulse 2.2s ease-in-out infinite alternate; }
+
+/* Gerador de Credencial Holográfica */
+.badge-studio {
+  display: grid;
+  grid-template-columns: 1fr 1.05fr;
+  gap: 28px;
+  align-items: center;
+  background: linear-gradient(160deg, rgba(27, 23, 18, 0.86), rgba(14, 11, 9, 0.94));
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-lg);
+  padding: clamp(22px, 4vw, 38px);
+}
+.studio-form {
+  display: grid;
+  gap: 16px;
+}
+.field label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--amber);
+  margin-bottom: 6px;
+}
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line);
+  background: rgba(10, 8, 7, 0.86);
+  color: var(--paper);
+  font-size: 0.94rem;
+  transition: border-color 0.25s, box-shadow 0.25s;
+}
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  outline: none;
+  border-color: var(--signal-bright);
+  box-shadow: 0 0 0 3px rgba(224, 60, 40, 0.18);
+}
+
+/* Preview 3D do Passe de Membro */
+.id-stage {
+  display: grid;
+  place-items: center;
+  perspective: 1100px;
+}
+.id-card {
+  width: min(440px, 100%);
+  aspect-ratio: 1.62 / 1;
+  border-radius: 14px;
+  padding: 20px 22px;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border: 1px solid rgba(255, 196, 152, 0.42);
+  background:
+    radial-gradient(circle at 86% 18%, rgba(224, 60, 40, 0.36), transparent 46%),
+    radial-gradient(circle at 14% 90%, rgba(88, 101, 242, 0.28), transparent 48%),
+    linear-gradient(135deg, #1e1511 0%, #100c0a 56%, #2b1410 100%);
+  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.68), inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+}
+.id-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--chalk);
+}
+.id-card-body {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 14px;
+}
+.id-nick {
+  margin: 0 0 4px;
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 2.5vw, 1.9rem);
+  font-weight: 800;
+  line-height: 1.05;
+  color: var(--paper);
+  word-break: break-word;
+}
+.id-role {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--amber);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.id-card-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 10px;
+  border-top: 1px dashed rgba(239, 231, 219, 0.24);
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.12em;
+  color: var(--bronze);
+}
+.id-sheen {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(125deg, transparent 30%, rgba(255, 255, 255, 0.13) 48%, transparent 66%);
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
+
+/* Formulário de Protocolo + Acordeão */
+.two-col {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 24px;
+  align-items: start;
+}
+.panel-box {
+  background: linear-gradient(160deg, rgba(27, 23, 18, 0.86), rgba(14, 11, 9, 0.93));
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  padding: clamp(20px, 3vw, 30px);
+}
+.protocol-output {
+  margin-top: 16px;
+  padding: 16px;
+  border: 1px dashed var(--signal-bright);
+  border-radius: var(--radius-sm);
+  background: rgba(12, 8, 7, 0.9);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  white-space: pre-wrap;
+  color: var(--chalk);
+  display: none;
+}
+.protocol-output.is-visible { display: block; }
+
+/* Acordeão suave (CSS Grid) */
+.accordion { display: grid; gap: 10px; }
+.acc-item {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: rgba(18, 14, 12, 0.82);
+  overflow: hidden;
+  transition: border-color 0.25s;
+}
+.acc-item.is-open { border-color: var(--signal-bright); }
+.acc-btn {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 15px 18px;
+  background: none;
+  border: 0;
+  text-align: left;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.96rem;
+  color: var(--paper);
+}
+.acc-icon {
+  font-family: var(--font-mono);
+  color: var(--signal-bright);
+  font-size: 1.15rem;
+  transition: transform 0.3s var(--ease-out);
+  flex-shrink: 0;
+}
+.acc-item.is-open .acc-icon { transform: rotate(45deg); }
+.acc-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.36s var(--ease-out);
+}
+.acc-item.is-open .acc-panel { grid-template-rows: 1fr; }
+.acc-panel > div {
+  overflow: hidden;
+}
+.acc-body {
+  padding: 0 18px 16px;
+  font-size: 0.92rem;
+  color: var(--chalk);
+}
+
+@keyframes spin-cw { to { transform: rotate(360deg); } }
+@keyframes spin-ccw { to { transform: rotate(-360deg); } }
+@keyframes core-pulse { from { opacity: 0.65; transform: scale(0.9); } to { opacity: 1; transform: scale(1.12); } }
+
+@media (max-width: 960px) {
+  .portal-card-inner, .badge-studio, .two-col { grid-template-columns: 1fr; }
+}

@@ -1,0 +1,566 @@
+/* ==========================================================================
+   HOME (index.html) — Hero panorâmico, Bento Grid & Planta Mutável
+   ========================================================================== */
+
+/* Banner Hero com AntigaCasa.webp preservado na proporção 5.4:1 */
+.hero {
+  position: relative;
+  padding-top: clamp(22px, 3.5vw, 44px);
+  padding-bottom: clamp(44px, 6vw, 76px);
+  overflow: hidden;
+}
+
+.banner-stage {
+  position: relative;
+  width: min(1400px, calc(100% - clamp(20px, 4vw, 56px)));
+  margin: 0 auto clamp(26px, 4vw, 44px);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--obsidian);
+  box-shadow: 0 30px 90px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(224, 60, 40, 0.08);
+  aspect-ratio: 2246 / 416;
+  min-height: 155px;
+}
+.banner-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transform: scale(1.03);
+  filter: contrast(1.12) saturate(1.08);
+  transition: transform 0.6s var(--ease-out), filter 0.5s;
+  will-change: transform;
+}
+[data-mode="shift"] .banner-img {
+  filter: contrast(1.38) saturate(1.65) hue-rotate(-14deg);
+}
+.banner-overlay {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(13, 11, 9, 0.12) 0%, rgba(13, 11, 9, 0.25) 60%, rgba(13, 11, 9, 0.85) 100%),
+    linear-gradient(90deg, rgba(13, 11, 9, 0.55) 0%, transparent 18%, transparent 82%, rgba(13, 11, 9, 0.55) 100%);
+  pointer-events: none;
+}
+.banner-scan {
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  height: 26%;
+  background: linear-gradient(180deg, transparent, rgba(224, 60, 40, 0.18), transparent);
+  animation: scan-sweep 6s linear infinite;
+  pointer-events: none;
+}
+.hud-corner {
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  border: 2px solid var(--signal-bright);
+  pointer-events: none;
+  z-index: 3;
+}
+.hud-tl { top: 10px; left: 10px; border-right: 0; border-bottom: 0; }
+.hud-tr { top: 10px; right: 10px; border-left: 0; border-bottom: 0; }
+.hud-bl { bottom: 10px; left: 10px; border-right: 0; border-top: 0; }
+.hud-br { bottom: 10px; right: 10px; border-left: 0; border-top: 0; }
+.banner-meta {
+  position: absolute;
+  bottom: 10px;
+  left: 16px;
+  right: 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: clamp(0.6rem, 1vw, 0.72rem);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(239, 231, 219, 0.88);
+  z-index: 3;
+  text-shadow: 0 2px 8px #000;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.45fr 0.85fr;
+  gap: clamp(26px, 4vw, 56px);
+  align-items: center;
+}
+
+.hero-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.hero-title {
+  margin: 0 0 18px;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(2.6rem, 7vw, 5.7rem);
+  line-height: 0.94;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+}
+.hero-title .line-outline {
+  display: block;
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(239, 231, 219, 0.82);
+  text-shadow: 0 0 36px rgba(224, 60, 40, 0.2);
+}
+.hero-title .line-accent {
+  display: block;
+  background: linear-gradient(95deg, var(--paper) 0%, var(--amber) 52%, var(--signal-bright) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hero-lead {
+  max-width: 58ch;
+  font-size: clamp(1rem, 1.45vw, 1.15rem);
+  color: var(--chalk);
+  margin: 0 0 26px;
+}
+.hero-lead strong { color: var(--paper); }
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.hero-whisper {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--bronze);
+  border-left: 2px solid var(--signal);
+  padding-left: 12px;
+  margin: 0;
+}
+
+/* Painel Lateral de Telemetria / Pirâmide Invertida */
+.hero-monolith {
+  background: linear-gradient(160deg, rgba(27, 23, 18, 0.88), rgba(14, 11, 9, 0.92));
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  padding: 24px;
+  backdrop-filter: blur(14px);
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.62);
+}
+.monolith-visual {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16 / 10;
+  border: 1px dashed rgba(145, 108, 88, 0.35);
+  border-radius: var(--radius-sm);
+  margin-bottom: 18px;
+  position: relative;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 42%, rgba(224, 60, 40, 0.24), transparent 64%);
+  cursor: pointer;
+}
+.monolith-svg {
+  width: 68%;
+  height: 68%;
+  max-width: 190px;
+  filter: drop-shadow(0 0 18px rgba(224, 60, 40, 0.45));
+  transition: transform 0.6s var(--ease-out);
+}
+.monolith-visual:hover .monolith-svg { transform: scale(1.09) rotate(4deg); }
+.monolith-svg .orbit { transform-origin: center; animation: spin-slow 18s linear infinite; }
+.monolith-svg .orbit-rev { transform-origin: center; animation: spin-slow 12s linear infinite reverse; }
+.monolith-tip {
+  position: absolute;
+  bottom: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.14em;
+  color: var(--bronze);
+  text-transform: uppercase;
+}
+
+.telemetry-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.telemetry-cell {
+  border: 1px solid var(--line);
+  background: rgba(13, 11, 9, 0.65);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+}
+.telemetry-label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 2px;
+}
+.telemetry-val {
+  font-family: var(--font-mono);
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--paper);
+}
+.telemetry-val.is-hot { color: var(--signal-bright); }
+
+/* Filtros do Bento Grid */
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+.filter-btn {
+  padding: 8px 15px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line);
+  background: rgba(20, 18, 14, 0.72);
+  font-family: var(--font-mono);
+  font-size: 0.73rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--chalk);
+  transition: all 0.25s var(--ease-out);
+}
+.filter-btn:hover {
+  border-color: var(--signal-bright);
+  color: var(--paper);
+}
+.filter-btn.is-active {
+  background: var(--signal);
+  border-color: var(--signal-bright);
+  color: #fff;
+  box-shadow: 0 0 20px var(--signal-glow);
+}
+
+/* Bento Grid assimétrico (7 módulos originais + micro-visualizações) */
+.bento-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 16px;
+}
+.bento-card {
+  grid-column: span 4;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 245px;
+  padding: 22px;
+  background: linear-gradient(155deg, rgba(27, 23, 18, 0.86), rgba(14, 11, 9, 0.92));
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  backdrop-filter: blur(10px);
+  overflow: hidden;
+  text-align: left;
+  transition: transform 0.28s var(--ease-out), border-color 0.3s, opacity 0.3s, box-shadow 0.3s;
+}
+.bento-card.span-6 { grid-column: span 6; }
+.bento-card.span-8 { grid-column: span 8; }
+.bento-card.is-hidden { display: none; }
+.bento-card:hover {
+  border-color: var(--signal-bright);
+  box-shadow: 0 20px 56px rgba(0, 0, 0, 0.56), 0 0 26px rgba(224, 60, 40, 0.14);
+}
+.bento-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.bento-icon {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: rgba(102, 37, 27, 0.24);
+  color: var(--amber);
+  flex-shrink: 0;
+}
+.bento-code {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.14em;
+  color: var(--muted);
+  text-align: right;
+}
+.bento-card h3 {
+  margin: 0 0 8px;
+  font-family: var(--font-display);
+  font-size: clamp(1.08rem, 1.5vw, 1.32rem);
+  font-weight: 700;
+  line-height: 1.22;
+  color: var(--paper);
+}
+.bento-card p {
+  margin: 0 0 14px;
+  font-size: 0.92rem;
+  color: var(--chalk);
+}
+.bento-viz {
+  width: 100%;
+  height: 52px;
+  border: 1px dashed rgba(145, 108, 88, 0.26);
+  border-radius: var(--radius-sm);
+  background: rgba(9, 7, 6, 0.52);
+  margin-bottom: 12px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.bento-viz canvas { width: 100%; height: 100%; display: block; }
+.bento-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--signal-bright);
+  padding-top: 10px;
+  border-top: 1px solid rgba(145, 108, 88, 0.18);
+}
+
+/* Micro-animação barras de voz */
+.voice-wave {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 30px;
+}
+.voice-wave span {
+  width: 4px;
+  height: 8px;
+  border-radius: 2px;
+  background: linear-gradient(180deg, var(--signal-bright), var(--amber));
+  animation: wave-bar 0.9s ease-in-out infinite alternate;
+}
+.voice-wave span:nth-child(odd) { animation-duration: 0.65s; }
+.voice-wave span:nth-child(3n) { animation-duration: 1.1s; }
+.voice-wave span:nth-child(4n) { animation-delay: 0.25s; }
+
+/* Galeria Polaroid micro */
+.mini-stack {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.mini-shot {
+  width: 46px;
+  height: 34px;
+  border: 1px solid var(--line-strong);
+  border-radius: 2px;
+  background: linear-gradient(135deg, var(--mahogany), var(--crimson-rust));
+  transform: rotate(var(--r, 0deg));
+  transition: transform 0.35s var(--ease-out);
+  display: grid;
+  place-items: center;
+  font-family: var(--font-mono);
+  font-size: 0.56rem;
+  color: var(--paper);
+}
+.bento-card:hover .mini-shot { transform: rotate(0deg) translateY(-3px); }
+
+/* ==========================================================================
+   SIMULADOR: PLANTA BAIXA MUTÁVEL ("A Antiga Casa em Transformação")
+   ========================================================================== */
+.blueprint-shell {
+  display: grid;
+  grid-template-columns: 1.45fr 0.75fr;
+  gap: 18px;
+  background: linear-gradient(160deg, rgba(16, 12, 10, 0.92), rgba(27, 23, 18, 0.85));
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-lg);
+  padding: clamp(16px, 3vw, 28px);
+  box-shadow: 0 26px 80px rgba(0, 0, 0, 0.62);
+}
+.blueprint-viewport {
+  position: relative;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background:
+    linear-gradient(rgba(145, 108, 88, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(145, 108, 88, 0.08) 1px, transparent 1px),
+    #0b0908;
+  background-size: 28px 28px;
+  overflow: hidden;
+  min-height: 320px;
+}
+.blueprint-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  min-height: 320px;
+}
+.bp-room rect {
+  transition: all 0.7s var(--ease-out);
+  cursor: pointer;
+}
+.bp-room text {
+  transition: all 0.7s var(--ease-out);
+  font-family: var(--font-mono);
+  pointer-events: none;
+}
+.bp-room:hover rect,
+.bp-room.is-selected rect {
+  fill: rgba(224, 60, 40, 0.24);
+  stroke: var(--signal-bright);
+  stroke-width: 2;
+}
+.bp-link {
+  fill: none;
+  stroke: rgba(226, 154, 89, 0.48);
+  stroke-width: 1.5;
+  stroke-dasharray: 6 5;
+  animation: dash-move 12s linear infinite;
+  transition: d 0.7s var(--ease-out);
+}
+.blueprint-panel {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 18px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 20px;
+  background: rgba(13, 11, 9, 0.78);
+}
+.bp-readout h3 {
+  margin: 6px 0 8px;
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+}
+.bp-readout p {
+  margin: 0 0 14px;
+  font-size: 0.9rem;
+  color: var(--chalk);
+}
+.bp-meter {
+  margin-bottom: 12px;
+}
+.bp-meter-label {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--muted);
+  margin-bottom: 5px;
+}
+.bp-meter-track {
+  height: 6px;
+  background: rgba(145, 108, 88, 0.2);
+  border-radius: 3px;
+  overflow: hidden;
+}
+.bp-meter-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--amber), var(--signal));
+  border-radius: 3px;
+  transition: width 0.65s var(--ease-out);
+}
+
+/* Manifesto Desclassificado */
+.dossier-memo {
+  background: linear-gradient(170deg, rgba(31, 24, 19, 0.9), rgba(17, 13, 11, 0.94));
+  border: 1px solid var(--line-strong);
+  border-left: 4px solid var(--signal);
+  border-radius: var(--radius);
+  padding: clamp(24px, 4vw, 44px);
+  position: relative;
+  overflow: hidden;
+}
+.memo-stamp {
+  position: absolute;
+  top: 22px;
+  right: 26px;
+  padding: 6px 14px;
+  border: 2px solid rgba(224, 60, 40, 0.6);
+  color: rgba(255, 98, 66, 0.8);
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 0.72rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  transform: rotate(7deg);
+  pointer-events: none;
+}
+.memo-body {
+  max-width: 68ch;
+  font-size: clamp(0.98rem, 1.4vw, 1.08rem);
+  color: var(--chalk);
+}
+.memo-body strong { color: var(--paper); }
+
+.reality-dial {
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px dashed var(--line);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 18px;
+}
+.reality-dial input[type="range"] {
+  flex: 1;
+  min-width: 180px;
+  accent-color: var(--signal);
+}
+.reality-status {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--amber);
+  min-width: 220px;
+}
+
+/* CTA Portal Final */
+.cta-monolith {
+  text-align: center;
+  padding: clamp(44px, 7vw, 80px) clamp(20px, 4vw, 44px);
+  position: relative;
+}
+.cta-monolith h2 {
+  margin: 0 auto 14px;
+  max-width: 18ch;
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 5vw, 3.6rem);
+  line-height: 1.02;
+  text-transform: uppercase;
+}
+.cta-monolith p {
+  margin: 0 auto 28px;
+  max-width: 52ch;
+  color: var(--chalk);
+}
+.cta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+@keyframes spin-slow { to { transform: rotate(360deg); } }
+@keyframes dash-move { to { stroke-dashoffset: -110; } }
+@keyframes wave-bar { from { height: 5px; } to { height: 28px; } }
+
+@media (max-width: 1020px) {
+  .hero-grid, .blueprint-shell { grid-template-columns: 1fr; }
+  .bento-card, .bento-card.span-6, .bento-card.span-8 { grid-column: span 6; }
+}
+@media (max-width: 660px) {
+  .bento-card, .bento-card.span-6, .bento-card.span-8 { grid-column: span 12; }
+  .banner-stage { aspect-ratio: 16 / 6; }
+  .memo-stamp { position: static; display: inline-block; margin-bottom: 14px; transform: rotate(0deg); }
+}
